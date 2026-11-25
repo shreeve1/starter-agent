@@ -1,5 +1,5 @@
 const EMBED_URL =
-  "https://embed.diagrams.net/?embed=1&proto=json&spin=1&configure=1&saveAndExit=0&noExitBtn=1&libraries=1&ui=simple&dark=auto";
+  "https://embed.diagrams.net/?embed=1&proto=json&spin=1&configure=1&saveAndExit=0&noExitBtn=1&libraries=1&ui=simple&dark=1";
 
 const escapeHtml = (s) =>
   s.replace(
@@ -8,20 +8,20 @@ const escapeHtml = (s) =>
   );
 
 const STYLE = `
-  body { font: 15px/1.5 system-ui, sans-serif; margin: 0; color: #1d1d1f; background: #fafafa; }
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 0; color: #e5e5e7; background: #121212; }
   main { max-width: 44rem; margin: 2.5rem auto; padding: 0 1.25rem; }
   h1 { font-size: 1.4rem; margin: 0 0 .25rem; }
-  .dir { color: #555; font-family: ui-monospace, monospace; font-size: .85rem; margin: 0 0 1.5rem; word-break: break-all; }
-  ul { list-style: none; padding: 0; margin: 0 0 2rem; border-top: 1px solid #ddd; }
-  li { border-bottom: 1px solid #ddd; }
-  li a { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem .25rem; color: #0b57d0; text-decoration: none; }
-  li a:hover, li a:focus-visible { background: #eef3fd; }
-  time { color: #555; font-size: .85rem; white-space: nowrap; }
+  .dir { color: #9a9aa0; font-family: ui-monospace, monospace; font-size: .85rem; margin: 0 0 1.5rem; word-break: break-all; }
+  ul { list-style: none; padding: 0; margin: 0 0 2rem; border-top: 1px solid #2c2c2e; }
+  li { border-bottom: 1px solid #2c2c2e; }
+  li a { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem .25rem; color: #8ab4f8; text-decoration: none; }
+  li a:hover, li a:focus-visible { background: #1e2430; }
+  time { color: #9a9aa0; font-size: .85rem; white-space: nowrap; }
   form { display: flex; gap: .5rem; flex-wrap: wrap; }
-  input { flex: 1 1 16rem; padding: .5rem .6rem; font: inherit; border: 1px solid #888; border-radius: 4px; }
-  button { padding: .5rem 1rem; font: inherit; border: 0; border-radius: 4px; background: #0b57d0; color: #fff; cursor: pointer; }
-  :focus-visible { outline: 2px solid #0b57d0; outline-offset: 2px; }
-  .empty { color: #555; }
+  input { flex: 1 1 16rem; padding: .5rem .6rem; font: inherit; border: 1px solid #444; border-radius: 4px; background: #1d1d1f; color: #e5e5e7; }
+  button { padding: .5rem 1rem; font: inherit; border: 0; border-radius: 4px; background: #1a73e8; color: #fff; cursor: pointer; }
+  :focus-visible { outline: 2px solid #8ab4f8; outline-offset: 2px; }
+  .empty { color: #9a9aa0; }
 `;
 
 export function indexPage(dir, files) {
