@@ -6757,6 +6757,11 @@
       "sha256": "aab7c47483c9740b0c72e6477708662888164ed5f95ea117edee3c48f707f96b",
       "mode": "644"
     },
+    "CODING_STANDARDS.md": {
+      "class": "merge",
+      "sha256": "03680ec4727afc6c24fb0c26ae3d9f876974d884ef69bb1510129820cec0898c",
+      "mode": "644"
+    },
     "CONTEXT.md": {
       "class": "seed",
       "sha256": "b726aaa5b7fa5b0f4d06a002c1088f165647f88c3bae7e385b7580d4da74b071",
