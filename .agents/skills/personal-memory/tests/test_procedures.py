@@ -473,6 +473,27 @@ D = "2026-10-02"
 
 
 class RunLogTests(unittest.TestCase):
+    def test_scaffold_run_log_has_a_title_and_spaced_table(self):
+        template = Path(procedures.__file__).with_name("scaffold") / "TEMPLATES.md"
+        section = template.read_text(encoding="utf-8").split("## Run Log\n", 1)[1]
+        example = section.split("```markdown\n", 1)[1].split("```", 1)[0]
+        self.assertIn("\ntitle: Worked runs\n", example)
+        self.assertIn("\n| --- | --- | --- | --- | --- | --- |\n", example)
+        with tempfile.TemporaryDirectory() as td:
+            mem = workspace(td, [])
+            procedure = write_procedure(mem)
+            path = procedures.runs_path(procedure)
+            path.write_text(
+                example.replace("<topic>/<slug>", "projects/review")
+                .replace("<ref>", "R-1")
+                .replace("YYYY-MM-DD", D),
+                encoding="utf-8",
+            )
+            self.assertEqual(procedures.runs_problems(path, mem), [])
+            _, rows, problems = procedures.read_runs(path)
+            self.assertEqual(problems, [])
+            self.assertEqual(rows, [procedures.RunRow("R-1", D, "1", "pass")])
+
     def test_runs_file_checked_and_not_a_procedure(self):
         with tempfile.TemporaryDirectory() as td:
             mem = workspace(td, [])

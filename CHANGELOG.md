@@ -2,6 +2,7 @@
 
 ## Local changes
 
+- `personal-memory`: new procedure run logs include a title and spaced table separators without changing the format the reader expects.
 - `drawio`: force dark mode on every diagram (`ui=simple&dark=1`) instead of relying on browser theme (`dark=auto`), and style the diagram index page dark to match the editor header.
 - `AGENTS.md`: "Discussion is not approval; an approved plan is" replaces the hard rule that required explicit approval phrases before any file change. Discussion still gets proposals only; an approved plan or direct request is carried through to running and usable, stopping only at a named stopping point or a hard limit (unrestorable deletion, force-push, client or connected systems, sending messages, spending money). Cleanup git can restore needs no approval (James, 2026-11-14).
 - `memory-audit`: in a git project, deletions git can restore are pre-approved fixes, applied and listed under **Review** with evidence and backlinks (James, 2026-11-13). Deletions without git, procedure-step changes and global-instruction changes still wait for the owner's yes.
