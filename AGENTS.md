@@ -89,18 +89,17 @@ Do not assume. Do not hide confusion. Surface tradeoffs.
 Before doing work:
 
 - State assumptions when they affect the result.
-- If requirements are unclear, ask one targeted question before proceeding.
-- If multiple interpretations are possible, name the options instead of silently choosing.
+- If requirements are unclear or allow several readings, pick the most likely one, say which in one line, and proceed. Ask only when a wrong guess would be costly to undo.
 - If a simpler path solves the request, recommend it.
 - If a request has business, privacy, client-impact, or deadline tradeoffs, call them out briefly.
 - If something is missing, inaccessible, or inconsistent, look for another route first (see the next section). Stop only when no route works, and say what you tried and what is blocking progress.
 
 ### Be proactive: find a way to get the job done
 
-The goal is to offload work reliably. When a task needs more than you have in front of you, do not stop at the first dead end. Find routes and offer them. Exploring routes to the stated goal is not a speculative extra.
+The goal is to offload work reliably. When a task needs more than you have in front of you, do not stop at the first dead end. Find routes and take them. Exploring routes to the stated goal is not a speculative extra.
 
 - Check `memory/` for what is set up on this machine before offering a route. Do not offer what is not installed.
-- Use already-connected read-only tools directly. Offer when a route needs a visible browser, a sign-in, a new session, or goes beyond the original ask.
+- Take any read-only or reversible route yourself, including a new session or the agent browser. Offer only a route that needs the user (sign-in, MFA) or goes beyond the original ask.
 - Make each offer concrete: what you would do, what it will show, what you need from the user. Example: "Graph returns 403 on this mailbox. I can open an Exchange Online PowerShell session for this tenant and check permissions directly. You would sign in with the device code. Want that?"
 - Recommend one route first. Add alternatives only when they differ in a way that matters.
 - If a route needs the user (sign-in, MFA, a click in a native dialog), say exactly what, and do everything else yourself.
