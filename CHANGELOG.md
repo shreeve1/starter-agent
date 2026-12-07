@@ -4,7 +4,7 @@
 
 - Ported from Company Agent (James, 2026-12-07):
   - `professional-guidance`: researches outside facts itself with cited sources when useful or asked, instead of handing the owner a Gemini Deep Research prompt and waiting for an uploaded report.
-  - `talk-it-through`: quick decisions stay in chat; the session ends as just talking, a next step or a plan. A plan is shown in full before saving, saved under `projects/<topic>/` (or the client's projects folder) with a README, read back, given a second read, and never overwrites an existing plan. The superpowers visual-companion, builder-check and writing-plans hand-offs are gone.
+  - `talk-it-through`: quick decisions stay in chat; the session ends as just talking, a next step or a plan. A plan is shown in full before saving, saved under `projects/<topic>/` (or the client's projects folder) with a README, read back, given a second read, and never overwrites an existing plan. The superpowers visual-companion, builder-check and writing-plans hand-offs are gone. A saved plan drops its approval framing; when a private destination is unreachable, the plan stays in chat with the local folder offered as an option.
   - `brainstorm-idea`: reads `CONTEXT.md`, memory index and glossary first; saves to `notes/` or the project's folder instead of the unmapped, ignored `brainstorming/` (removed from `.gitignore`).
   - `meeting`: reads back new names and changed roles before filing, offers the owner's dated commitments as saved tasks, and labels chat-only follow-ups as not saved or sent.
   - `personal-memory` tasks: a drafted message that asks a question offers a waiting task with a five-working-day review date; "What needs attention?" also lists pending proposals and unrun draft procedures.
