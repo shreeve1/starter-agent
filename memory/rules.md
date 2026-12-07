@@ -16,6 +16,8 @@ Read at session start. Load every Always row now. Before each task, load every r
 | Explaining or planning systems, flows, processes or relationships | | `memory/preferences/diagrams.md` | |
 | Creating, saving or organizing documents, including saved tasks | | `memory/preferences/document-scaffolding.md` | |
 | Create, look up, continue, review, complete or archive a saved task | | skill `personal-memory` | Supporting bookkeeping; actual work keeps its lead. |
+| Drafting a message, reply or post that leaves the workspace | | `memory/preferences/voice.md` | Follow filled-in lines; if empty, write plainly and say the guide is not filled in yet. |
+| Making a document, image, slide or anything branded | | `memory/preferences/brand.md` | Follow filled-in lines; if empty, say the guide is not filled in yet. |
 | Drafting any email | | skill `antislop`, skill `antislop-copywriting` | Run the antislop Delivery Gate and copywriting checklist silently; mention only a FAIL and fix it before delivering. |
 | A proposal, report or other document someone else will read | | skill `antislop`, skill `antislop-copywriting` | Run the gate silently; mention only a FAIL and fix it before delivering. |
 | Designing a visual output: HTML page, PDF, slide, UI | | skill `antislop`, skill `antislop-ui` | Show the full antislop PASS/FAIL report with the deliverable. |

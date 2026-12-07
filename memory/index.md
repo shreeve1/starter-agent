@@ -13,6 +13,8 @@
 | [Meetings - Where Transcripts Land and How They Are Filed](memory/preferences/meetings.md) | preference | Settings the meeting skill reads first; transcripts folder, archive, record folder, work items, always/never rules. Setup fills it in. | 2026-10-22 |
 | [Memory Updates - Replace Before Appending](memory/preferences/memory-maintenance.md) | preference | Search first; resolve authority and factual conflicts before replacing; preserve previous content; sweep references. | 2026-10-30 |
 | [Writing Guideline - Plain Prose for Any Agent Output](memory/preferences/writing.md) | preference | Plain prose for anything the owner reads - answer first, one fact per line, expand acronyms, state what was and was not checked. | 2026-10-10 |
+| [Voice - How My Outgoing Messages Sound](memory/preferences/voice.md) | preference | Tone for messages, replies and posts that leave the workspace. Empty until the owner fills it in. | 2026-12-07 |
+| [Brand - Logo, Colors and Layout for Branded Work](memory/preferences/brand.md) | preference | Logo, colors, fonts, images and layout for branded work. Empty until the owner fills it in. | 2026-12-07 |
 | [Recommendation-Led Talk It Through](memory/preferences/talk-it-through.md) | preference | Talk-it-through sessions should state understanding and recommend a direction before asking only decision-changing questions. | 2026-10-27 |
 
 ## Client Hubs

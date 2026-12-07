@@ -68,10 +68,9 @@ Look for:
 
 Preferred inspection order:
 
-1. Read `AGENTS.md`, `README*`, `wiki/index.md`, or obvious docs when relevant.
-2. Use `rg --files` and `rg` for targeted discovery.
-3. Optional: use a helper script for broad repo context only when one actually exists in the workspace; otherwise skip this step.
-4. Use Codex subagents for independent medium/broad codebase exploration, within available slots; handle tiny lookups directly.
+1. Read `CONTEXT.md`, `memory/index.md`, `memory/glossary.md` and the notes, clients or projects the idea touches.
+2. Use `rg --files` and `rg` to find related documents by name and text.
+3. Use Codex subagents for independent medium/broad exploration, within available slots; handle small lookups directly.
 
 Keep context summary short. This is not design review.
 
@@ -194,7 +193,7 @@ Ask whether the user wants the summary saved unless they already requested an ar
 
 Default artifact path:
 
-- `brainstorming/idea-<topic-slug>-<YYYY-MM-DD>.md`
+- `notes/idea-<topic-slug>-<YYYY-MM-DD>.md`, or the project's own folder (`projects/<short>/`) when the idea belongs to one. Folder map: `memory/preferences/document-scaffolding.md`.
 
 Use normal prose in saved Markdown. Do not include secrets or raw private material. Mention exact workspace-relative path after writing.
 

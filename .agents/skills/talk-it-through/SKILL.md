@@ -6,178 +6,69 @@ description: |
 
 # Talk It Through
 
-Use this skill when the user wants help thinking something through before committing. It combines the superpowers brainstorming conversation shape with this workspace's vocabulary checks, decision cross-references, and memory capture.
+Help the user think before committing. A useful conversation is a result on its own.
 
 ## First: What Do You Actually Know?
 
-Before replying, ask what is known about what the user wants and why.
+- If a quick request is clear, answer or do it directly, stating any significant call. A quick chat creates no work document.
+- If something material is missing, talk it through instead of guessing silently. Read relevant workspace files, memory and decisions before relying on them. Use safe lookups for facts you can find yourself.
+- If the user has already given enough detail, start with your understanding and recommendation. Do not ask an opening question just to follow a script.
 
-- If everything important is in a quick, clear request, state any significant call and do it.
-- If something material is missing, start the conversation instead of silently filling it in.
-- Read relevant workspace files, memory, and existing decisions before relying on them. If a safe lookup can answer something, find it instead of asking the user.
+For a non-trivial, underspecified request, the whole first reply is:
 
-## The First Message
+1. Say they can ask you to skip the questions and start. If they do, state significant choices in one plain line and do the requested work without further discussion approval. Hard limits still apply, and saving a plan still requires approval of its text.
+2. Ask one open question about a real moment or a concrete picture of what they want.
 
-For a non-trivial, underspecified request, the first message has two parts, in this order:
+A specialized visual caller may put its direct link and brief visual context first, then use the same opening.
 
-1. Tell the user they can ask you to skip the questions and start. If they do, brainstorming is complete: state significant implementation choices in one plain line and proceed through the normal workflow without the brainstorming approval gate.
-2. Ask one open question that gets the user describing a real moment or concrete picture.
+## Talk It Through
 
-That is the whole first message. Do not add a questionnaire or process explanation. A specialized visual caller may add its direct link and brief visual context before this opening question; after that handoff, use the same single-question pattern.
+- Ask one useful question per turn while something material is unresolved: one sentence, no list of example answers. Ask about what would change the direction, reveal a costly risk or clarify an important term. Make low-stakes calls yourself and say they are your calls. If asked to guess, propose something concrete.
+- Use the user's words. Find out early which choices they want to make and which they hand to you. Build on what exists. Explore why this matters now, what success or failure would look like, what has been tried, and the limits that matter; don't run through a checklist.
+- Think wide, then narrow: consider distinct ways forward before recommending one. Show the tradeoffs only if they help the decision. Once there is a clear recommendation, stop adding options.
+- Play it back in proportion to the work: separate what they said from what you inferred, and say what it is for, whom it serves or how it will work. Follow with the one unresolved question that matters most. Carry corrections forward without reopening settled points.
+- Offer to look at their project, files or data, or the web when that would help. Say what you would look for and let them decide. Use connected read-only tools for private material. Keep client details, private tickets, emails, internal hostnames, logs and secrets out of public search.
 
-If the user already supplied enough detail to make a recommendation, begin with the understanding and recommendation instead. Do not ask an opening question merely to follow a ritual.
+### Show, Don't Tell
 
-## The Conversation
+If a layout, flow, comparison or timeline is easier to see, show it in chat (use Mermaid when it clarifies the flow). Once a real plan is clear, lead with the diagram when it would help and redraw it if the plan changes. Don't invent a plan or draw one before the opening question. If a separate visual would help, offer it in its own short message: “This might be easier if I show you. Want me to open a browser tab with some mockups?” Hold the visual playback until they answer. If accepted, use a simple mockup or the app's browser; if not possible or they decline, stay in text. Don't reoffer after a decline unless they ask.
 
-After the opening, build understanding through playback and recommendation rather than a question list.
+### Try It Out
 
-- End each non-trivial conversation message with one question: a single sentence, with no list of example answers. When no material question remains, ask whether the user wants the recommendation acted on, then wrap up after their reply. Memory capture happens automatically and is not a question.
-- Lead with what matters. Keep responses concise, plain, and idea-forward.
-- Open questions come first when the user's intent is still unclear. Once a direction is clear, recommend a concrete path instead of asking the user to choose every detail.
-- Ask only a question whose answer would materially change the direction, expose a costly risk, or clarify an unresolved term. Make low-stakes calls yourself and state them as your calls.
-- When the user says “just guess” or “what do you think?”, propose something concrete.
-- Match the user's vocabulary. Never make the user learn the workflow's process language.
-- The builder-check questions that only the user can answer are brought in one message, even though ordinary conversation turns end with one question.
+Offer a small throwaway try-out when it would settle an important unknown more cheaply than talking. Get a yes first, keep it temporary, and skip the full plan and second read. Keeping or extending it is a new request.
 
-### How It Gets Made
+### Check Workspace Language and Decisions
 
-Find out early which decisions about medium, tools, materials, resources, platform, programming language, or libraries the user wants to make and which they are handing to you. Build on existing work and say significant choices you make as your calls, not as choices the user agreed to.
+At the start, read `CONTEXT.md` (canonical terms; see [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md)), `memory/glossary.md`, `memory/index.md` and the decision and workflow indexes under `memory/`. Open only the notes relevant to the topic. Surface contradictions with recorded decisions or defined terms rather than silently picking a meaning. Suggest a precise term when it would help. Test a realistic example if it reveals a missing owner, bad ordering or other failure. Prepare a `CONTEXT.md` update when a term is resolved, and write it only after the user approves that change; plain shorthand expansions go in `memory/glossary.md`.
 
-### Ground to Cover
+## Choose How to Finish
 
-Use this as territory, not a script or checklist:
+Once the direction is clear, name the outcome in plain words. The user can override it.
 
-- what kind of thing this is and what makes it matter
-- why the user cares and why now
-- what success looks like
-- goals, non-goals, and anti-goals
-- what exists now and what has already been tried
-- prior art the user has liked or disliked
-- constraints, resources, and the details they care about
-- what would make the result fail even if it technically worked
+| Outcome | What happens |
+|---|---|
+| **Just talking** | The conversation is the result. Sum up what's clear; no work document. |
+| **A next step** | Agree in chat on what happens next and who will do it. No work document unless they ask for one. |
+| **A plan** | Write a short plan when the agreed outcome needs several steps, people, dates or more than one sitting to carry out. |
 
-Questions that work anchor in specifics: “Walk me through the last time this happened,” “If it could only do one thing well, which would it be?” and “What would make you wince if I got it wrong?” A correctable guess is often better than a list of questions.
+If the work grows, say so and agree how to finish it. Don't carry out a discussed change until the user approves it; the explicit skip-the-questions request and an approved try-out are the exceptions. Reading, discussing and approved research are not carrying it out.
 
-### Offer Recon
+## Write, Save and Check the Plan
 
-When looking would improve the conversation, offer to inspect the user's codebase or project, their own files and data, or the web. Say what you would look for. The user decides whether you go.
+1. Write for whoever will carry it out. Include the goal and why it matters; what was decided and what is out of scope; steps as a numbered list, not a table, with who does each one and by when; open questions; and what the person doing it can decide. Mark unknowns rather than inventing names or dates.
+2. Show the **complete plan text in chat**. Say where it would go and ask if it's OK to save. Save only once the user approves that text. Mention that you'll give it a second read for anything that could change the work.
+3. Save it where indicated below. Read it back and check that it matches the approved plan before saying it was saved.
+4. Give the saved plan a second read. Ask a fresh subagent: “Read this plan and report only questions whose answers would change what gets done; skip details the person carrying it out can decide.” If no subagent tool is available, read it that way yourself. Resolve what's already answered or can be left to the person doing the work. Bring back only questions the user alone can answer, together in one round. Show the changes their answers would make and update the saved plan only after they approve those changes. Leave any still-open decision visible and pause affected work.
+5. In the reply after saving, say where the plan is and link to it. If you used the local fallback, name the outside place you could not reach.
 
-Use safe research practices. Do not send client-identifying details, private tickets, emails, internal hostnames, logs, or secrets to public search. Use connected read-only tools where available.
+Once the work is approved and the second read is handled, carry out the agent's agreed steps. For work spanning sessions or people, offer saved tasks through the [personal-memory](../personal-memory/SKILL.md) task operations; create them only when requested or accepted.
 
-### Think Wide, Then Narrow
+### Where the Plan Goes
 
-Before recommending a non-trivial direction, consider multiple distinct approaches and drop weak ones, including approaches that conflict with what the user said matters. Show comparisons only when they help the user decide.
-
-Useful angles include:
-
-- user or product experience
-- technical system design
-- workflow or operations
-- adoption or business path
-- adjacent-domain analogy
-- contrarian or failure-mode perspective
-
-Once one direction is clear enough to recommend, stop expanding.
-
-### Play It Back
-
-As soon as one part is understood well enough to describe, play it back in about 200 to 300 words, then return to the next unresolved part. State what the user said separately from what is inferred or guessed. Describe what the thing is for, who it serves, or how the relevant part behaves. If the playback describes something visual and the visual companion has not been offered, offer it in its own message and hold the playback until the user accepts or declines. End the playback with the one question that would change the direction or reveal what is missing.
-
-When the user responds, update the playback and recommendation. Do not restart discovery or repeat settled questions.
-
-## Show, Don't Tell
-
-Offer something visual when seeing would help more than reading:
-
-- a screen, page, printout, or sign
-- a layout or arrangement
-- a flow or sequence
-- options that look different from one another
-- a diagram, timeline, or map
-
-Use a Mermaid diagram when it clarifies a flow, sequence, relationship, or decision path. In a talk-it-through session, once there is a truthful plan to show, open with that diagram and redraw it when the plan changes. For an underspecified first message, follow the first-message contract before drawing a diagram; do not invent a plan merely to satisfy the diagram preference. If a visual companion would help, offer it in its own short message:
-
-> This might be easier if I show you. Want me to open a browser tab with some mockups?
-
-If accepted, read `visual-companion.md` from the installed superpowers brainstorming skill directory. In this workspace that is `/home/james/.pi/agent/git/github.com/obra/superpowers/skills/brainstorming/visual-companion.md`. If it is unavailable, stay in text and use Mermaid or a clearly labeled draft instead. Use the accepted companion for mockups, side-by-side options, or clickable throwaway prototypes when those will answer the question better than text. If the user declines, stay in text and do not offer the companion again unless they raise it.
-
-## Spike to Learn
-
-A quick throwaway experiment is often the cheapest way to learn whether an important direction works. Offer one when it would help. A spike may have minimal tests and skips the full plan, implementation, and review process. Keep it labeled temporary. Keeping or extending its output is a new request that returns through this conversation first.
-
-## Size the Work
-
-Once the direction is clear, name the size in plain language. The user can override it.
-
-| Size | Full description | Next step |
-|---|---|---|
-| A quick, clear task | The request itself | Do it |
-| A small change | The agreed direction in chat | Build through the normal workflow |
-| A project with a written design | A document a builder can follow | Write and approve the design, then plan |
-
-If the work grows, stop and say that it has crossed into the next size. If it is several independent projects, agree on an order and handle them one at a time.
-
-## Written Design
-
-For a project, write a plain design a capable builder can use without returning to the user. Cover:
-
-- intent and why
-- goals, non-goals, and anti-goals
-- constraints
-- decisions made during the conversation
-- what remains for the builder to decide
-
-Prepare the complete design text before writing it. In a software repository, the eventual path is `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md` unless the user specifies another path. For other projects, ask where the design should go. After the user approves the complete design, write it, commit it if the project is a git repo, and then run the builder check.
-
-When the user approves the complete design text, tell them that a reviewer will read it first and may return with a few questions. Read `builder-check-prompt.md` from the installed superpowers brainstorming skill directory. In this workspace that is `/home/james/.pi/agent/git/github.com/obra/superpowers/skills/brainstorming/builder-check-prompt.md`. If it is unavailable, use this prompt: “Read the design and report only questions whose answers would change the implementation plan; skip details the builder can decide.” Dispatch a fresh general-purpose subagent with that prompt; if no subagent tool exists, read the design as the builder yourself. Sort the result into:
-
-- answered by the conversation or project
-- minor details a sensible builder can decide and mark as the agent's call
-- questions only the user can answer because they change what gets built
-
-Bring only the last group back to the user, most important first. This is the only question round produced by the builder check. Update the design with their answers and list the calls made for them to check. Do not hand over the design until this check is complete.
-
-## Approval Before Building
-
-Nothing is built until the user approves the full description for the chosen size:
-
-- For a small change, approval is in chat.
-- For a project, approval is of the complete design text before it is written; after approval, write the design (and commit it in a git repo), then run the builder check before implementation.
-- Reading, inspecting, researching, and discussing are not building.
-- A user-approved spike may be built as a throwaway experiment; keeping it is a new request.
-- The opt-out in the first-message section and the approved spike are the only exceptions to this approval gate.
-
-After the complete design text is approved and written, invoke `superpowers:writing-plans` and no other implementation skill when that skill is installed. If it is unavailable, write a plain numbered implementation plan in the approved design or a user-approved project document, state that substitution, and proceed from that plan.
-
-## Existing Language and Decisions
-
-At the start of a session, inspect the sources that may constrain the discussion:
-
-- `CONTEXT.md` — canonical vocabulary for contested or overloaded terms. See [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md).
-- `memory/glossary.md` — shorthand to identity expansions.
-- `memory/index.md` — the discoverability map for promoted memory, with workflow and decision sub-indexes.
-
-Read the index up front, then open only entries that may inform or contradict the topic. Create files lazily. If no `CONTEXT.md` exists, prepare the proposed file contents when the first term is resolved, using only the known sections in [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md), and write it only after the user explicitly approves the glossary change.
-
-### Challenge the glossary
-
-When a term conflicts with `CONTEXT.md`, call it out immediately and ask which meaning applies.
-
-### Sharpen fuzzy language
-
-When a term is vague or overloaded, propose a precise canonical term. Ask only if the distinction changes the recommendation.
-
-### Stress-test concrete scenarios
-
-When people, steps, or documents interact, use a realistic scenario only when it exposes a real edge case, missing owner, ordering problem, or failure condition.
-
-### Cross-reference recorded decisions
-
-When the user states how something works, check whether memory or the referenced document agrees. Surface contradictions instead of silently choosing between them.
-
-### Maintain `CONTEXT.md` inline
-
-When a term is resolved, prepare the proposed `CONTEXT.md` update during the session. Write it only after the user explicitly approves that glossary change. Keep it as a glossary of agreed terms and relationships, not a procedure, task list, or rationale record. Plain shorthand expansions belong in `memory/glossary.md`.
+- A place the user names wins. Otherwise follow the folder map in `memory/preferences/document-scaffolding.md`: for one client, `clients/<short>/projects/<topic>/`; otherwise `projects/<topic>/`. For a new project, create the folder and its `README.md` in the Project README format (`.agents/skills/personal-memory/supporting-templates.md`), then save the approved plan there.
+- For an outside place (a Drive folder, a Notion page, a ticket system), use a connected tool only if it actually reaches that place and has a save action. Approval to save covers saving only, not sharing, assigning, notifying or sending; get a separate yes for those.
+- Check the destination for existing work before saving. Leave an existing plan untouched unless the user approves updating or replacing that specific document. If a file already uses the proposed name, use a distinct name and link to it; don't make a duplicate if the approved plan is already there.
+- If the outside place is not connected or the write definitely failed, save to the local default and say so. Exception: when the intended place was private to the user, ask before saving it in the workspace; otherwise keep the plan in chat. If the write may have landed but you cannot verify the approved text there, keep a local copy, say the outside copy is unverified, and ask before retrying or replacing it.
 
 ## Reply Shorthand
 
@@ -187,7 +78,7 @@ When a term is resolved, prepare the proposed `CONTEXT.md` update during the ses
 
 This step is automated. Do not ask whether to record settled information. A session wraps up when the user says to stop, when the recommendation is clear and no material question remains, or before the final summary.
 
-For memory capture, the user's active participation is sufficient approval. This does not authorize building; the approval gate above still applies.
+For memory capture, the user's active participation is sufficient approval. It does not approve saving a plan or acting on it; the approval checks above still apply.
 
 ### Route each settled item by type
 

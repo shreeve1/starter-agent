@@ -21,7 +21,6 @@ artifacts/
 tmp/
 .handoff/
 .teaching/
-brainstorming/
 
 # Private raw material and binary outputs; Markdown memory/research stay tracked
 memory/raw/
