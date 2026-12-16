@@ -113,7 +113,7 @@ Skip short replies, opinions and questions.
 
 ## Personal workspace memory
 
-This workspace uses `memory/` for local, personal, non-code memory. Populated memory `.md` files are tracked in git so they have version history. Hooks: see Codex runtime in the workspace instructions.
+This workspace uses `memory/` for local, personal, non-code memory. Populated memory `.md` files are tracked in git so they have version history.
 
 Use the `personal-memory` skill when capturing, checking, promoting, pruning, or using memory under `memory/`.
 
