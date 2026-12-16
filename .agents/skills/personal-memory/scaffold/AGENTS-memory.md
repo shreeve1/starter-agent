@@ -7,7 +7,7 @@ Before your first reply, read `memory/index.md`, `memory/glossary.md`, `memory/r
 Before each task, follow matching rules and open linked sources before relying on them.
 Use `<skills>/personal-memory/SKILL.md` for memory work.
 Details: `<skills>/personal-memory/session-rules.md`.
-Read the matching part when its trigger applies. This project's own lines win over that file.
+Follow the matching part when its trigger applies, including "Next-best action suggestions" for a helpful follow-up after completing work. This project's own lines win over that file.
 
 ## Writing and saved tasks
 
@@ -25,7 +25,7 @@ Save durable items when:
 - A decision is settled that a future session would otherwise re-litigate.
 - You discover a non-obvious reusable fact a future session could not cheaply rediscover.
 
-Do not ask first. Use the `personal-memory` skill, save once at the end, and omit credentials automatically.
+Do not ask first. Use the `personal-memory` skill to save ordinary facts in this workspace's `memory/` once at task end, omitting credentials automatically.
 End with one `Memory saved: <path> - <short summary>` line per item, or `Memory check: nothing worth capturing.` if none qualified.
 These lines go last in the reply, after any numbered next steps.
 
@@ -33,4 +33,4 @@ These lines go last in the reply, after any numbered next steps.
 
 Commit only your changed files by exact path at the end of a task that changes files.
 If a request is unclear and easy to undo, pick the likely meaning and proceed; ask only when a wrong guess would be costly.
-Before creating documents, read `memory/preferences/document-scaffolding.md`; research goes under research/, never the root. Use this project's own folder rules where they differ.
+Before creating documents, read `memory/preferences/document-scaffolding.md`; save requested research write-ups as Markdown under research/, never the root. Use this project's own folder rules where they differ.

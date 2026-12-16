@@ -36,7 +36,7 @@ Before committing a change to a skill script, have a `reviewer` agent review the
 ## Session rules
 
 Details: [.agents/skills/personal-memory/session-rules.md](.agents/skills/personal-memory/session-rules.md).
-Read the matching part when its trigger applies. This project's own lines win over that file.
+Follow the matching part when its trigger applies, including "Next-best action suggestions" for a helpful follow-up after completing work. This project's own lines win over that file.
 
 ## Memory capture: check at the end of every task
 
@@ -48,7 +48,7 @@ Save durable items when:
 - A decision is settled that a future session would otherwise re-litigate.
 - You discover a non-obvious reusable fact a future session could not cheaply rediscover.
 
-Do not ask first. Use the `personal-memory` skill, save once at the end, and omit credentials automatically.
+Do not ask first. Use the `personal-memory` skill to save ordinary facts in this workspace's `memory/` once at task end, omitting credentials automatically.
 End with one `Memory saved: <path> - <short summary>` line per item, or `Memory check: nothing worth capturing.` if none qualified.
 These lines go last in the reply, after any numbered next steps.
 
@@ -62,7 +62,7 @@ The folder map, naming, precedence, git-ignore status and file formats are in `m
 
 Commit only your changed files by exact path at the end of a task that changes files.
 If a request is unclear and easy to undo, pick the likely meaning and proceed; ask only when a wrong guess would be costly.
-Research goes under research/, never the root; follow this project's folder rules.
+Save requested research write-ups as Markdown under research/, never the root; follow this project's folder rules.
 
 ## Answer style
 
