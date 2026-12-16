@@ -1,5 +1,6 @@
 """Documentation contracts; behavioral obedience is tested separately."""
 
+import re
 import unittest
 from pathlib import Path
 
@@ -10,16 +11,26 @@ ROOT = PM.parents[2]
 
 
 class PolicyTests(unittest.TestCase):
+    def instructions(self, path):
+        text = path.read_text()
+        if path.name in ("AGENTS.md", "AGENTS-memory.md"):
+            links = re.findall(r"^Details: (?:\[[^\]]+\]\(([^)]+)\)|`([^`]+)`)", text, re.M)
+            self.assertEqual(len(links), 1, f"Expected one session-rules link in {path}")
+            target = Path((links[0][0] or links[0][1]).replace("<skills>", str(PM.parent)))
+            text += "\n" + (path.parent / target).read_text()
+        return text
+
     def modes(self):
-        yield (PM / "scaffold/AGENTS-memory.md").read_text() + (
-            PM / "scaffold/README.md"
-        ).read_text()
+        yield (
+            self.instructions(PM / "scaffold/AGENTS-memory.md")
+            + (PM / "scaffold/README.md").read_text()
+        )
         if (
             is_starter_workspace(ROOT)
             and (ROOT / "AGENTS.md").is_file()
             and (ROOT / "memory/README.md").is_file()
         ):
-            yield (ROOT / "AGENTS.md").read_text() + (ROOT / "memory/README.md").read_text()
+            yield self.instructions(ROOT / "AGENTS.md") + (ROOT / "memory/README.md").read_text()
 
     def test_authority_contract_in_both_install_modes(self):
         for instructions in self.modes():
@@ -55,7 +66,7 @@ class PolicyTests(unittest.TestCase):
             paths.append(ROOT / "memory/rules.md")
         for path in paths:
             with self.subTest(path=path.name):
-                self.assertIn(sentence, path.read_text())
+                self.assertIn(sentence, self.instructions(path))
 
     def test_trust_only_in_visible_sessions(self):
         reference = (PM / "reference.md").read_text().split("## Procedures")[1].split("\n## ")[0]
@@ -101,15 +112,17 @@ class PolicyTests(unittest.TestCase):
         ):
             instruction_files += [ROOT / "AGENTS.md", ROOT / "memory/README.md"]
         for path in instruction_files:
-            self.assertIn("adding a row", path.read_text())
+            self.assertIn("adding a row", self.instructions(path))
         bullet = (
-            (PM / "scaffold/AGENTS-memory.md").read_text().split("**Write:**")[1].split("\n")[0]
+            self.instructions(PM / "scaffold/AGENTS-memory.md")
+            .split("**Write at end of task:**")[1]
+            .split("\n")[0]
         )
         self.assertIn("Recovery before editing", bullet)
 
     def test_router_stops_before_steps_on_ambiguity_or_incompleteness(self):
         for path in (PM / "scaffold/rules.md", PM / "scaffold/AGENTS-memory.md"):
-            text = path.read_text()
+            text = self.instructions(path)
             self.assertIn("even when their steps are identical", text)
             self.assertIn("before any procedure step", text)
             self.assertIn("gate.py procedures", text)
@@ -134,7 +147,7 @@ class PolicyTests(unittest.TestCase):
         self.assertIn("memory-audit", section)
         self.assertIn("deletion", section)
         for path in (PM / "scaffold/AGENTS-memory.md", PM / "scaffold/README.md"):
-            self.assertIn("memory-audit", path.read_text())
+            self.assertIn("memory-audit", self.instructions(path))
 
     def test_templates_have_one_body_and_balanced_fences(self):
         paths = [PM / "scaffold/TEMPLATES.md"]
@@ -239,7 +252,7 @@ class PolicyTests(unittest.TestCase):
         self.assertNotIn("Add an `index.md` row under `## Client Hubs` for any new hub", skill)
         rules = (PM / "scaffold/rules.md").read_text()
         self.assertIn(
-            "read the topic page it points to", (PM / "scaffold/AGENTS-memory.md").read_text()
+            "read the topic page it points to", self.instructions(PM / "scaffold/AGENTS-memory.md")
         )
         self.assertIn("open the topic page it points to", rules)
         index = (PM / "scaffold/index.md").read_text()

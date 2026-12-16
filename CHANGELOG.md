@@ -2,6 +2,8 @@
 
 ## Local changes
 
+- Slimmed the starter instructions and memory setup snippet into routing blocks, with shared policy in `personal-memory/session-rules.md`. Preserved local starter sections and setup safeguards; kept capture and commit triggers inline, put memory-report lines after next steps, and removed the requirement to state a reading of reversible ambiguity (James, 2026-12-16).
+
 - Ported from Company Agent (James, 2026-12-07):
   - `professional-guidance`: researches outside facts itself with cited sources when useful or asked, instead of handing the owner a Gemini Deep Research prompt and waiting for an uploaded report.
   - `talk-it-through`: quick decisions stay in chat; the session ends as just talking, a next step or a plan. A plan is shown in full before saving, saved under `projects/<topic>/` (or the client's projects folder) with a README, read back, given a second read, and never overwrites an existing plan. The superpowers visual-companion, builder-check and writing-plans hand-offs are gone. A saved plan drops its approval framing; when a private destination is unreachable, the plan stays in chat with the local folder offered as an option.
