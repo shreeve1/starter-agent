@@ -21,7 +21,7 @@ Create only the subfolders the agreed folder map needs. Replace placeholders wit
 
 ## Completion check
 
-<Observable evidence that the goal has been reached, or Unknown.>
+Check: <one concrete act that shows the goal is reached, such as a command, a page to read or the owner's sign-off; or Unknown.>
 
 ## Tasks
 
@@ -30,6 +30,8 @@ Create only the subfolders the agreed folder map needs. Replace placeholders wit
 ## Files
 
 - <Existing workspace-relative file/folder and what it contains; or None yet.>
+
+Do not load: <project files an agent should skip, such as old drafts or build output; or delete this line.>
 
 ## Memory and procedures
 

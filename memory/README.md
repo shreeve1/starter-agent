@@ -96,8 +96,8 @@ After writing notes, run `python3 .agents/skills/personal-memory/hubs.py`. It re
 Use lowercase hyphenated slugs. Default promoted topic files:
 
 - `memory/rules.md` (routing table; every preference and email file must be reachable from a row, directly or through a file a row names)
-- `memory/email/tone-and-format.md`
-- `memory/voice/voice-mode.md`
+- `memory/email/tone-and-format.md` (created with the first email preference)
+- `memory/voice/voice-mode.md` (created with the first voice preference)
 - `memory/docs/<slug>.md` (one file per subject, e.g. `memory/docs/my-pc-facts.md`)
 - `memory/workflows/<topic>/<slug>.md` (e.g. `memory/workflows/memory/session-end.md`)
 
@@ -117,7 +117,7 @@ If nothing qualifies, say: `Memory check: nothing worth capturing.`
 
 ## Cross-linking
 
-- Memory topics may link to each other with standard markdown links using workspace-relative paths that start with `memory/`, for example `[email tone](memory/email/tone-and-format.md)` — the same base `memory/index.md` uses.
+- Memory topics may link to each other with standard markdown links using workspace-relative paths that start with `memory/`, for example `[routing rules](memory/rules.md)` — the same base `memory/index.md` uses.
 - A link expresses a relationship; the relationship kind lives in the prose, not the link.
 - Link outward only. A new note links to the 1-3 existing notes it depends on or informs, in `## Related` or in the prose. Never edit the target to link back: A→B already gives B its backlink, so a reciprocal edge only adds noise.
 - Backlinks ("Cited by") are not stored; compute them with `python3 .agents/skills/personal-memory/gate.py backlinks memory/<path>.md`, which lists every page that links to the note, indexes and hubs included. `gate.py links` lists broken links, notes with no outgoing links and notes nothing links to; the last two ignore links from indexes and hubs, since they list everything. Obsidian's graph and backlinks pane show the same graph.

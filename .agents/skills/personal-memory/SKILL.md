@@ -57,7 +57,7 @@ Read tolerantly. Never refuse to use a memory file because of missing optional f
 
 Memory topics may reference each other with standard markdown links.
 
-- Use workspace-relative paths starting with `memory/`, for example `[email tone](memory/email/tone-and-format.md)` — the same base `memory/index.md` uses.
+- Use workspace-relative paths starting with `memory/`, for example `[routing rules](memory/rules.md)` — the same base `memory/index.md` uses.
 - A link asserts a relationship; the kind lives in the surrounding prose. Add related links under a `## Related` heading when a topic depends on or informs another.
 - Every note you write links to the 1-3 existing notes it depends on or informs, and says how in the same line. Find candidates with `gate.py backlinks <path>` on the likeliest neighbour, and by reading its hub or topic index. Read the target note before writing the reason: the reason states only what both notes say, never what only the source says. Link outward only; never edit the target to link back, because A→B already gives B its backlink. A note with nothing to link to is fine: do not invent a link.
 - Backlinks ("Cited by") are not stored in files. `python3 <skills>/personal-memory/gate.py backlinks memory/<path>.md` computes them by reversing the link graph. Run it before changing or deleting a note to see what depends on it.

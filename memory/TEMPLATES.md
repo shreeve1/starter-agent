@@ -31,7 +31,7 @@ topics: []
 
 ## Cross-linking
 
-Memory topics may link to each other with standard markdown links. Use workspace-relative paths that start with `memory/`, for example `[email tone](memory/email/tone-and-format.md)` — the same base `memory/index.md` uses. A link asserts a relationship; the kind of relationship lives in the surrounding prose. Broken links are tolerated — a link to a not-yet-written topic is not an error.
+Memory topics may link to each other with standard markdown links. Use workspace-relative paths that start with `memory/`, for example `[routing rules](memory/rules.md)` — the same base `memory/index.md` uses. A link asserts a relationship; the kind of relationship lives in the surrounding prose. Broken links are tolerated — a link to a not-yet-written topic is not an error.
 
 Backlinks ("Cited by") are not stored in files. Compute them at read time by reversing the link graph when it helps retrieval.
 
@@ -97,6 +97,8 @@ verified: YYYY-MM-DD
 
 Trigger: what starts this procedure.
 
+Do not load: notes this procedure does not need that an agent might read anyway, such as other clients' procedures or earlier runs. Delete the line when nothing applies.
+
 ### Prerequisites
 
 Tools, inputs and access that must already be available.
@@ -107,7 +109,7 @@ Tools, inputs and access that must already be available.
 
 ### Verify
 
-Observable evidence that the intended result was reached.
+Check: one concrete act that proves the result, such as a command and its expected output, a page to read, or the owner confirming it.
 
 ## Related
 
@@ -118,7 +120,7 @@ None.
 Defined and tested with the owner; record the source of verification.
 ```
 
-Use exactly `risk: read-only` or `risk: changes-state`. Changes-state procedures also require nonempty `### Approval` (the current-conversation ready check before action) and `### Recovery` (rollback, or explicit irreversibility and safe escalation), within Active memory. `approved` and `verified` are valid YYYY-MM-DD dates, not future dates. All shown sections and Trigger are required; Steps needs a numbered action. Fenced examples and empty sections do not count. Extra metadata and troubleshooting sections are allowed. `gate.py procedures` and `gate.py audit` check structure only, not truth, actual approval or permission to act.
+Use exactly `risk: read-only` or `risk: changes-state`. Changes-state procedures also require nonempty `### Approval` (the current-conversation ready check before action) and `### Recovery` (rollback, or explicit irreversibility and safe escalation), within Active memory. `approved` and `verified` are valid YYYY-MM-DD dates, not future dates. All shown sections and Trigger are required; Steps needs a numbered action. Fenced examples and empty sections do not count. Extra metadata and troubleshooting sections are allowed. The `Do not load:` line is optional; Verify starts with one `Check:` act. `gate.py procedures` and `gate.py audit` check structure only, not truth, actual approval or permission to act.
 
 
 Optional trust, set only by the owner's yes (see reference.md "Procedures"): `trusted: <date>` and `trusted_steps: [<n>, ...]`. Each trusted step needs a real undo line under `### Recovery` for changes-state procedures, written `- Step <n>: <how to undo>`. A revoked procedure keeps `trusted_steps:`, sets `trusted:` empty and records `- <date>: trust revoked: <reason>` under Notes.
@@ -162,6 +164,8 @@ verified: YYYY-MM-DD
 
 Trigger: the owner requests this specific state-changing workflow.
 
+Do not load: notes this procedure does not need that an agent might read anyway, such as other clients' procedures or earlier runs. Delete the line when nothing applies.
+
 ### Prerequisites
 
 Describe the verified tools, access, inputs and original state needed.
@@ -178,7 +182,7 @@ Show the exact proposed change and target; obtain permission in this conversatio
 
 ### Verify
 
-Describe the observed evidence that confirms the intended outcome and detects unintended changes.
+Check: one concrete act that confirms the intended outcome and catches unintended changes, such as a command and its expected output or a readback of the target.
 
 ### Recovery
 
@@ -316,8 +320,8 @@ Single routing table at `memory/rules.md`. Precedence bullets at the top, then o
 ## Default Promoted Topic Files
 
 - `memory/rules.md` (routing table; template above)
-- `memory/email/tone-and-format.md`
-- `memory/voice/voice-mode.md`
+- `memory/email/tone-and-format.md` (created with the first email preference)
+- `memory/voice/voice-mode.md` (created with the first voice preference)
 - `memory/docs/<slug>.md` (one file per subject, e.g. `memory/docs/my-pc-facts.md`)
 - `memory/workflows/<topic>/<slug>.md` (e.g. `memory/workflows/memory/session-end.md`)
 - `memory/decisions/<topic>/decision-<slug>.md`
