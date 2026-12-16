@@ -1,11 +1,11 @@
 # Start here
 
-This is a ready-made agent workspace: instructions (`AGENTS.md`), skills, memory and git hooks. Your AI agent (Claude Cowork or Codex) sets it up with you and moves your own notes and rules into it. You don't copy files by hand.
+This is a ready-made agent workspace: instructions (`AGENTS.md`), skills and memory. Your AI agent (Claude Cowork or Codex) sets it up with you and moves your own notes and rules into it. You don't copy files by hand.
 
 ## What you need
 
 - Claude Cowork or Codex.
-- Nothing else is required. Git and Python 3.11+ add version history and the commit checks; the setup works without them and your agent tells you what is off.
+- Nothing else is required. Git and Python 3.11+ add version history and memory tools; the setup works without them and your agent tells you what is off.
 
 Memory edits preserve verified previous content in `.memory-recovery/` even without Git. Without Python, the agent must copy and verify with file tools and disclose manual-only checks; if verification is unavailable, it stops. Recovery may contain sensitive summaries; it is ignored, not encrypted. Release copies exclude it; upgrades retain the old workspace and copy recovery separately only with owner approval.
 

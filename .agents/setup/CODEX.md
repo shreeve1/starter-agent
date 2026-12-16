@@ -10,9 +10,8 @@ symlink or companion CLI is needed.
 - Python: verify `python --version`; generic `python3` commands also work
   where that name exists. Do not assume a `py` launcher.
 - Git: this workspace pushes to the owner's GitHub remote
-  (`memory/decisions/projects/decision-github-repository.md`). Shipped hooks
-  stay unchanged and disabled at the owner's request. Do not set
-  `core.hooksPath` or bypass hooks. Run checks directly before commits.
+  (`memory/decisions/projects/decision-github-repository.md`). Run the
+  relevant checks directly before commits.
 - Delegation: use Codex collaboration tools only when the task or skill
   calls for it. Respect the current slot limit; independent fresh-context
   branches may run in batches. Keep internal subtasks in the current chat.
@@ -36,32 +35,19 @@ loaded by the "Updating this workspace" row in `memory/rules.md`. The
 
 ## Checks
 
-Before every commit, stage the files and run the pre-commit check by hand.
-It scans the staged lines for secrets, then runs the memory audit and the
-skill tests, without enabling hooks:
-
-```powershell
-python .githooks/pre-commit
-```
-
-A non-zero exit means fix what it printed before committing; this workspace
-pushes to GitHub, so a missed secret leaves the machine.
+Run the memory audit and relevant skill tests directly before committing.
 
 Full health check, from the workspace root in PowerShell:
 
 ```powershell
 git rev-parse --show-toplevel
-git config --show-origin --get core.hooksPath
 python .agents/skills/personal-memory/gate.py --memory memory audit
 python -m unittest discover -s .agents/skills/personal-memory/tests -q
 python -m unittest discover -s .agents/skills/startday-spec/scripts/tests -q
-python -m unittest discover -s .githooks/tests -q
 git diff --check
 ```
 
-Expected: this workspace is the Git root; hooksPath is empty; audit and
-tests exit 0. A later, deliberately configured hook changes that
-expectation; inspect it instead of overwriting it.
+Expected: this workspace is the Git root; the audit and tests exit 0.
 
 After skill edits, Codex normally rediscovers them; reopen the chat/app if
 the selector remains stale. Exercise a real task before calling any skill

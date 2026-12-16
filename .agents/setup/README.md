@@ -4,7 +4,7 @@ For the owner's agent. You make the placement calls; the owner approves what mov
 
 ## The idea
 
-This Release is a ready workspace: `AGENTS.md`, skills, memory structure and hooks. The owner ends up with a copy of it that holds their own notes, rules and skills, in the places this structure uses. Their old setup is a source to read, never a shape to keep. Nothing here is a checklist to pass: use judgment, and say what you did.
+This Release is a ready workspace: `AGENTS.md`, skills and memory structure. The owner ends up with a copy of it that holds their own notes, rules and skills, in the places this structure uses. Their old setup is a source to read, never a shape to keep. Nothing here is a checklist to pass: use judgment, and say what you did.
 
 ## First setup
 
@@ -30,13 +30,13 @@ For destinations, read `.agents/skills/memory-setup/where-things-go.md`.
 
 Keep personal content out of shipped files (`AGENTS.md`, shipped skills, this folder): a later Release replaces them, and memory is never replaced. A short `CLAUDE.md` that only says "Read AGENTS.md" is fine when the owner's app needs one.
 
-Using Codex on Windows, with hooks skipped: `CODEX.md`.
+Using Codex on Windows: `CODEX.md`.
 
 ## Git and Python
 
 Neither is required, and neither is a first step. Do not probe for them up front and never install anything without the owner's OK; an enterprise computer may not allow it.
 
-- With Git: offer `git init` in the workspace, then `git config core.hooksPath .githooks` (secret scan, memory check, message length). If Python 3.11+ is missing, use `.githooks/nopython` instead, which keeps the message length check. Never use `--no-verify`.
+- With Git: offer `git init` in the workspace for version history.
 - With Python 3.11+: the `personal-memory` tools run.
 - Without either: the workspace still works. Tell the owner what is switched off.
 
@@ -67,7 +67,7 @@ Never put secrets, client names or personal details into a suggested rule. Say w
 
 ## Remove the setup folder
 
-Only at the very end, after the owner has finished `ADAPTING.md` or declined it. Tell the owner, then delete `.agents/setup/` in the workspace only, never in the Release or the old setup. An update reads its setup from the new Release. With Git, commit the removal; the hooks run, never `--no-verify`.
+Only at the very end, after the owner has finished `ADAPTING.md` or declined it. Tell the owner, then delete `.agents/setup/` in the workspace only, never in the Release or the old setup. An update reads its setup from the new Release. With Git, commit the removal.
 
 ## A newer version arrived
 
@@ -88,7 +88,7 @@ Skipping Releases is fine: the steps above work from any earlier Release. Read e
 - **No `memory/rules.md`** (before Release 3): turn each rule the old `AGENTS.md` or preference notes held into a row in `memory/rules.md` (`personal-memory` "Rules"); every preference note needs a row that loads it.
 - **`memory/log.md`** (before Release 3): do not copy it; git keeps the history. Notes marked superseded, or a `Retired` index section: copy only what is still true, rewritten in place.
 - **Edited shipped files**, such as an `AGENTS.md` adapted for one app or edited skills: list each difference, then keep what the owner relies on as a preference note or a decision note, never as an edit to a shipped file. A whole adaptation the owner keeps (for example for Codex) becomes a decision note listing what to re-apply after each update.
-- **Gone tools** (`apply-release`, `doctor.py`, the `pre-push` hook, `release-state.json`, a migration ledger): leave them behind and say so. A remote the old workspace pushed to stays only with the owner's yes, recorded as a decision note.
+- **Gone tools** (`apply-release`, `doctor.py`, `release-state.json`, a migration ledger): leave them behind and say so. A remote the old workspace pushed to stays only with the owner's yes, recorded as a decision note.
 
 Then run `python .agents/skills/personal-memory/gate.py --memory memory audit` (with Python 3.11+). It also flags leftovers from older Releases: a `memory/log.md`, superseded notes and history lines.
 

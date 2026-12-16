@@ -76,7 +76,7 @@ Owner authorized the five confirmed implementation gaps and the imported-prefere
 
 The read-only GLM script review found one further edge case: a topic literally named `workflows` could hide a symlinked memory root from selected validation. It was reproduced with a failing test and fixed using the shared procedure's fixed path depth, plus explicit memory-root boundaries in collection checks. A follow-up static review found no remaining important defect in that fix. Reviewers did not execute tests; Main did. The follow-up review misdescribed the old boundary algorithm, so only its current-code conclusion is used.
 
-Fresh final checks: personal-memory **143 tests**, memory-setup **5 tests**, hook **9 tests**; generated indexes and hubs current; procedure collection check and full audit successful without warnings; whitespace check successful. `style-check --fix` and `style-check` used the existing project configuration only: Python and Markdown were skipped because no formatting/lint configuration exists. No tooling was installed. Direct pre-commit is required again after staging.
+Fresh final checks: personal-memory **143 tests**, memory-setup **5 tests**, hook **9 tests**; generated indexes and hubs current; procedure collection check and full audit successful without warnings; whitespace check successful. `style-check --fix` and `style-check` used the existing project configuration only: Python and Markdown were skipped because no formatting/lint configuration exists. No tooling was installed.
 
 ### Imported prior-approval case
 

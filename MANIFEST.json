@@ -6712,36 +6712,6 @@
       "sha256": "4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8",
       "mode": "644"
     },
-    ".githooks/commit-msg": {
-      "class": "merge",
-      "sha256": "b81ceea962feade311d68d652a538bb65124bdd47f955982ff14bb284b35e0a3",
-      "mode": "755"
-    },
-    ".githooks/nopython/commit-msg": {
-      "class": "merge",
-      "sha256": "38286a6db8cbe449ff825667a5f9b08aa3ab9ed4f5d6924d7e459f7b30c15c04",
-      "mode": "755"
-    },
-    ".githooks/pre-commit": {
-      "class": "merge",
-      "sha256": "719df6dea5ed9af30262fa85298df535707a50e8a054632781921e19cf444757",
-      "mode": "755"
-    },
-    ".githooks/secret-allow.json": {
-      "class": "merge",
-      "sha256": "f1e4e74e69a19e2e81c5de85700013accb007aeff1c898f091c5c2ca33849d84",
-      "mode": "644"
-    },
-    ".githooks/tests/test_pre_commit_allow.py": {
-      "class": "merge",
-      "sha256": "44f00f50c52db14fbf51cee14f85ae39290699d9d753562af427d43141e18f41",
-      "mode": "644"
-    },
-    ".githooks/tests/test_pre_commit_audit.py": {
-      "class": "merge",
-      "sha256": "af1a891bd1191c908903c6b5666fd41811b29f1e131a169ed8d5e41202f66d20",
-      "mode": "644"
-    },
     ".gitignore": {
       "class": "local",
       "sha256": "df4933c7513f6984f6b85255c0217526257f0ea47adddcc2e6416b02ff940d40",

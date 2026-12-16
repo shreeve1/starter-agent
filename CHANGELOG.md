@@ -2,6 +2,8 @@
 
 ## Local changes
 
+- Removed the starter commit hooks, their manifest entries, and live setup and memory instructions. Memory capture, audits, and skill tests still run directly (James, 2026-12-16).
+
 - Slimmed the starter instructions and memory setup snippet into routing blocks, with shared policy in `personal-memory/session-rules.md`. Preserved local starter sections and setup safeguards; kept capture and commit triggers inline, put memory-report lines after next steps, and removed the requirement to state a reading of reversible ambiguity (James, 2026-12-16).
 
 - Ported from Company Agent (James, 2026-12-07):

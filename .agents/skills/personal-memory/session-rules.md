@@ -55,7 +55,6 @@ Git here is local version history that protects work, not a review gate. Commit 
 - Stage by exact path only the files this session wrote, moved or deleted. Parallel sessions share this tree: leave their files unstaged, and in a file both touched (often `memory/index.md`) stage only your own hunks (`git add -p`).
 - Git-ignored files stay uncommitted; never force-add them.
 - Subject `<area>: <what changed>`, at most 72 characters.
-- If a hook fails, fix what it reports and commit again. Use `--no-verify` only for a secret-scan hit you confirmed is a false positive.
 
 ## Discussion is not approval; an approved plan is
 

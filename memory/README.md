@@ -2,8 +2,7 @@
 
 This directory is a local, personal memory area for sessions in this workspace.
 
-Populated memory `.md` files are tracked in this workspace's git repo. History travels with any push or offload, so never store credentials. Shipped hooks are disabled in this Codex workspace; run the memory audit directly before committing. Binaries and `raw/` stay git-ignored.
-
+Populated memory `.md` files are tracked in this workspace's git repo. History travels with any push or offload, so never store credentials. Run the memory audit directly before committing. Binaries and `raw/` stay git-ignored.
 
 ## Purpose
 
@@ -81,7 +80,6 @@ Capture concise grounded ordinary facts automatically, retaining source context;
 Ordinary grounded facts are captured automatically under Memory authority, without a candidates queue. At the end of each task, when a capture trigger fired (a correction, a stated rule/preference, a described workflow/boundary, a settled decision, or a reusable fact discovered while working) and the item is not a one-off detail or work still in motion, the agent writes it to the proper topic file itself (workflows and decisions go into a topic folder from the `topics` list in `memory/schema.json`; lasting client facts go to Client Memory, then `hubs.py`), updates `index.md`, runs `python3 .agents/skills/personal-memory/indexes.py` for workflow/decision changes and `gate.py audit`, commits with a `memory: <what changed>` message (the commit is the log), and reports what it saved. Credentials are omitted automatically.
 
 Not memory: `projects/<short>/` and root `<client_folder>/<short>/` hold project or tracked-thing documents in the agreed layout. The one-off / work-in-motion exclusion does not apply to those documents; write them freely. Lasting grounded facts belong in memory without duplicating authoritative project docs. Agent procedures live in `memory/workflows/<topic>/`; project `procedures/` holds human runbooks or links, not executable agent leads.
-
 
 Workflows that finalize durable knowledge with the user in the loop, such as `talk-it-through`, promote settled items directly to their proper topic file at wrap-up.
 
