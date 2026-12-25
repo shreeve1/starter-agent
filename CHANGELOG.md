@@ -2,6 +2,8 @@
 
 ## Local changes
 
+- `personal-memory`: the owner's request or approved plan now covers every step it takes. `SKILL.md`, `reference.md` and the scaffold README still said every other action needs permission in the current conversation, which `session-rules.md` had already replaced; a run the owner asked for no longer asks at each change step. Hard limits, ready checks and trust rules are unchanged (James, 2026-12-25).
+
 - memory-setup's sorting table uses spaced separator cells so markdownlint MD060 passes (James, 2026-12-23).
 
 - Procedure and project templates gain an optional `Do not load:` line and a `Check:` line under Verify; memory-setup checks for case-only filename collisions before writing; the example link points at `memory/rules.md` instead of a file no workspace has (James, 2026-12-16).

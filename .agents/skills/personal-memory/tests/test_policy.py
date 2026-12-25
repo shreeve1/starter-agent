@@ -44,8 +44,20 @@ class PolicyTests(unittest.TestCase):
                 instructions,
             )
             self.assertNotIn("Stored procedure approval does not authorize", instructions)
+            self.assertNotIn("consequential action still needs permission", instructions)
             self.assertIn("Temporary directions remain temporary", instructions)
             self.assertIn("source context", instructions)
+
+    def test_owner_request_covers_a_procedure_run(self):
+        """A run the owner asked for must not stop to ask again at every change step."""
+        for name in ("SKILL.md", "reference.md"):
+            text = (PM / name).read_text()
+            self.assertNotIn("consequential action still needs permission", text)
+            self.assertIn("owner's request or approved plan", text)
+        self.assertIn(
+            "When the owner asked for the run, that covers its change steps.",
+            (PM / "reference.md").read_text(),
+        )
 
     def test_run_review_contract_reached(self):
         reference = (PM / "reference.md").read_text()
