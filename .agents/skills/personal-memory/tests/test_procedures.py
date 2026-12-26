@@ -1002,8 +1002,9 @@ class CaptureFormatTests(unittest.TestCase):
 
 
 AFTER_LINE = (
-    "After the run: append one row per step to memory/workflows/projects/review.runs.md, "
-    'then ask once: Review how this run went? (reference.md "Procedures", Run review).'
+    "After the run: append one row per step to memory/workflows/projects/review.runs.md. "
+    "Ask once, Review how this run went?, only after a failed or differing step or a ladder offer, "
+    'never while an owner question is pending (reference.md "Procedures", Run review).'
 )
 TRUST_LINE = (
     "If a trusted step's Verify fails: stop, empty trusted:, add - <YYYY-MM-DD>: "

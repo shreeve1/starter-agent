@@ -2,6 +2,8 @@
 
 ## Local changes
 
+- `personal-memory`: after a procedure run, agents ask `Review how this run went?` only when a step failed or behaved differently, or when the ladder offers marking it reviewed or trusting steps, and never while another question to the owner is pending. (2026-12-26).
+
 - `personal-memory`: the owner's request or approved plan now covers every step it takes. `SKILL.md`, `reference.md` and the scaffold README still said every other action needs permission in the current conversation, which `session-rules.md` had already replaced; a run the owner asked for no longer asks at each change step. Hard limits, ready checks and trust rules are unchanged (James, 2026-12-25).
 
 - memory-setup's sorting table uses spaced separator cells so markdownlint MD060 passes (James, 2026-12-23).

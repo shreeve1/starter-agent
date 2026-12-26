@@ -524,7 +524,8 @@ def main():
                 print(
                     "After the run: append one row per step to "
                     + args.path[: -len(".md")]
-                    + ".runs.md, then ask once: Review how this run went? "
+                    + ".runs.md. Ask once, Review how this run went?, only after a failed or differing step "
+                    + "or a ladder offer, never while an owner question is pending "
                     + '(reference.md "Procedures", Run review).'
                 )
                 if procedures.is_trusted(mem_path, args.path):
