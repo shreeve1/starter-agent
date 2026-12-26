@@ -69,8 +69,9 @@ class PolicyTests(unittest.TestCase):
 
     def test_run_end_prompt_reachable_in_both_install_modes(self):
         sentence = (
-            "After the last step or a stop, append run rows and ask once: Review how this run went?; "
-            "if a trusted step's Verify fails, empty trusted:, add a trust revoked line under Notes "
+            "After the last step or a stop, append run rows. Ask once, Review how this run went?, only when a step failed "
+            "or behaved differently or `gate.py ladder` offers mark reviewed or trust steps, never while the owner's answer "
+            "is pending. If a trusted step's Verify fails, empty trusted:, add a trust revoked line under Notes "
             'and tell the owner (reference.md "Procedures").'
         )
         paths = [PM / "scaffold/AGENTS-memory.md", PM / "scaffold/rules.md", PM / "SKILL.md"]
