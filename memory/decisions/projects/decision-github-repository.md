@@ -12,7 +12,6 @@ topics: [projects]
 
 - The owner explicitly requested pushing this project to `git@github.com:shreeve1/starter-agent.git`.
 - This workspace is an exception to shipped local-only Git rules. Keep ordinary memory safety checks; never publish credentials.
-- The owner supplied SSH key location `C:/Users/James/.ssh/id_ed25519_github_personal`; use it with `IdentitiesOnly=yes` for this repository. Store only the location, never key contents.
 
 ## Notes
 
